@@ -1,0 +1,8 @@
+{
+  "build": 50,
+  "date": "2026-12-04T12:17:53.292Z",
+  "notes": "Clearer price-change message for clients with smoke detectors.",
+  "min_build": 0,
+  "client_url": "https://github.com/FireQuest-panic/firequest-app/releases/download/build-50/FireQuest-build-50.apk",
+  "control_room_url": "https://github.com/FireQuest-panic/firequest-app/releases/download/build-50/FireQuest-ControlRoom.apk"
+}
