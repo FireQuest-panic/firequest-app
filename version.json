@@ -1,0 +1,8 @@
+{
+  "build": 57,
+  "date": "2026-12-08T22:14:54.509Z",
+  "notes": "New: reminder to switch on crash detection when you start driving. iPhone web app.",
+  "min_build": 0,
+  "client_url": "https://github.com/FireQuest-panic/firequest-app/releases/download/build-57/FireQuest-build-57.apk",
+  "control_room_url": "https://github.com/FireQuest-panic/firequest-app/releases/download/build-57/FireQuest-ControlRoom.apk"
+}

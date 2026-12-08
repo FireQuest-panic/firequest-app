@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F0F10">
+<title>FireQuest – email confirmed</title>
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #0F0F10; --surface: #1A1A1C; --border: #2E2C28; --text: #F4F1EA;
+    --muted: #A8A39A; --gold: #B99B52; --gold-text: #D9BE7E; --red: #D42F35;
+    --green: #7EE2A8; --green-deep: #13261B; --bad: #F2A1A4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+  main { max-width: 460px; margin: 0 auto; padding: 36px 16px 40px; }
+  .top { text-align: center; }
+  img { width: 96px; height: auto; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 14px 0 6px; text-align: center; }
+  p { color: var(--muted); margin: 0 0 12px; }
+  label { display: block; font-size: 14px; font-weight: 600; color: #CFC9BD; margin: 16px 0 6px; }
+  input {
+    width: 100%; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 17px;
+  }
+  input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .show { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .show input { width: 20px; min-height: 20px; }
+  button {
+    width: 100%; min-height: 56px; margin-top: 22px; border: 0; border-radius: 16px;
+    background: var(--gold); color: #16130D; font-size: 18px; font-weight: 800;
+  }
+  button:disabled { opacity: .6; }
+  .msg { margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-size: 15px; }
+  .msg.bad { background: #2A1213; color: var(--bad); }
+  .msg.ok { background: var(--green-deep); color: var(--green); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="logo.png" alt="FireQuest Search &amp; Rescue"></div>
+  <div id="ok">
+    <h1>Your email is confirmed ✓</h1>
+    <p style="text-align:center">Go back to the <b style="color:var(--text)">FireQuest app</b> and sign in with your email address and the password you chose.</p>
+    <div class="msg ok">Forgot the password? On the sign-in screen, type your email and tap <b>Forgot password?</b></div>
+  </div>
+  <div id="bad" hidden>
+    <h1>This link has already been used</h1>
+    <p style="text-align:center">If you tapped it before, your email is already confirmed. Go back to the <b style="color:var(--text)">FireQuest app</b> and sign in.</p>
+    <div class="msg bad">Still can't sign in? On the sign-in screen, type your email and tap <b>Forgot password?</b> to choose a new password.</div>
+  </div>
+  <p style="text-align:center;margin-top:24px">Emergency: <b style="color:var(--text)">084 455 4357</b></p>
+</main>
+<script>
+  // Supabase adds #error=…&error_code=otp_expired when the link was already used or is too old.
+  if (/error/.test(location.hash + location.search)) {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('bad').hidden = false;
+  }
+  // Don't keep the sign-in details from the link in the address bar.
+  if (location.hash) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
