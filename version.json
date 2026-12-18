@@ -1,0 +1,8 @@
+{
+  "build": 62,
+  "date": "2026-12-18T21:48:00.425Z",
+  "notes": "Control room: delete test accounts and people captured incorrectly.",
+  "min_build": 0,
+  "client_url": "https://github.com/FireQuest-panic/firequest-app/releases/download/build-62/FireQuest-build-62.apk",
+  "control_room_url": "https://github.com/FireQuest-panic/firequest-app/releases/download/build-62/FireQuest-ControlRoom.apk"
+}

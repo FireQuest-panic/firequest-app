@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F0F10">
+<title>How Ready Are You?</title>
+<meta name="description" content="A 2-minute emergency preparedness quiz from FireQuest Search & Rescue, Vanderbijlpark.">
+<meta property="og:title" content="How ready is your family for an emergency?">
+<meta property="og:description" content="Take FireQuest's 2-minute quiz and find out where your household stands – fire, medical and road emergencies.">
+<meta property="og:image" content="https://firequest-panic.github.io/firequest-app/logo.png">
+<meta property="og:url" content="https://www.firequest.co.za/quiz">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #0F0F10; --surface: #1A1A1C; --raised: #222120; --border: #2E2C28; --text: #F4F1EA;
+    --muted: #A8A39A; --faint: #6F6A62; --gold: #B99B52; --gold-text: #D9BE7E; --gold-deep: #262014;
+    --red: #D42F35; --red-press: #B5242A; --red-deep: #2E1214; --red-text: #FF8A8E;
+    --green: #4CC38A; --green-deep: #12261C;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px; line-height: 1.5; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 22px 16px 40px; }
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+  h1 { font-size: 29px; line-height: 1.15; margin: 14px 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; line-height: 1.25; margin: 6px 0 16px; }
+  h3 { font-size: 17px; color: var(--gold-text); margin: 26px 0 10px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  .eyebrow { color: var(--gold-text); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .logo { width: 110px; height: auto; display: block; margin: 0 auto; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    min-height: 58px; padding: 0 20px; border-radius: 16px; border: 0; cursor: pointer;
+    background: var(--red); color: #fff; font: inherit; font-size: 19px; font-weight: 700;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { background: var(--red-press); }
+  .btn.gold { background: var(--gold); color: #111214; }
+  .btn.gold:active { background: #A3884A; }
+  .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn.whatsapp { background: #1F8F4E; }
+  .btn[disabled] { opacity: 0.6; cursor: default; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .stack > * + * { margin-top: 12px; }
+
+  .facts { display: flex; gap: 8px; margin: 18px 0 22px; }
+  .fact { flex: 1; padding: 12px 8px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+  .fact strong { display: block; color: var(--gold-text); font-size: 22px; line-height: 1.1; }
+  .fact span { color: var(--muted); font-size: 12px; }
+
+  .progress { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; }
+  .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+  .count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .options { display: grid; gap: 10px; }
+  .opt {
+    text-align: left; width: 100%; padding: 16px; min-height: 58px; border-radius: 14px; cursor: pointer;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; font-size: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:active { background: var(--raised); }
+  .opt.chosen { border: 2px solid var(--gold); background: var(--gold-deep); padding: 15px; }
+  .opt[disabled] { cursor: default; }
+  .opt[disabled]:not(.chosen) { opacity: 0.55; }
+
+  .feedback { margin: 16px 0; padding: 14px 16px; border-radius: 14px; border: 1px solid; }
+  .feedback.good { background: var(--green-deep); border-color: #24543B; }
+  .feedback.warn { background: var(--gold-deep); border-color: var(--gold); }
+  .feedback.bad { background: var(--red-deep); border-color: #5A2226; }
+  .feedback .verdict { font-weight: 800; margin-bottom: 4px; }
+  .feedback.good .verdict { color: var(--green); }
+  .feedback.warn .verdict { color: var(--gold-text); }
+  .feedback.bad .verdict { color: var(--red-text); }
+  .helps { display: flex; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); font-size: 15px; }
+  .helps svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+
+  .score {
+    width: 150px; height: 150px; margin: 8px auto 10px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(var(--ring, var(--gold)) calc(var(--pct, 0) * 1%), var(--border) 0);
+  }
+  .score div { width: 124px; height: 124px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
+  .score strong { font-size: 40px; line-height: 1; }
+  .score span { display: block; color: var(--muted); font-size: 13px; text-align: center; }
+
+  .card { padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+  .card.gold { background: var(--gold-deep); border-color: var(--gold); }
+  ul.tips { margin: 0; padding: 0; list-style: none; }
+  ul.tips li { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; }
+  ul.tips li:first-child { border-top: 0; padding-top: 0; }
+  ul.tips b { color: var(--gold-text); }
+  .feature { display: flex; gap: 12px; padding: 10px 0; }
+  .feature svg { width: 26px; height: 26px; flex: none; color: var(--gold-text); }
+  .feature b { display: block; }
+  .feature span { color: var(--muted); font-size: 15px; }
+
+  form label { display: block; font-size: 14px; color: var(--muted); margin: 14px 0 6px; }
+  form input, form select, form textarea {
+    width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 16px;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  }
+  form textarea { min-height: 80px; resize: vertical; }
+  form input:focus, form select:focus, form textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span {
+    display: inline-block; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 15px; cursor: pointer;
+  }
+  .chip input:checked + span { border-color: var(--gold); background: var(--gold-deep); color: var(--gold-text); font-weight: 700; }
+  .chip input:focus-visible + span { outline: 2px solid var(--gold); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; font-size: 14px; color: var(--muted); }
+  .consent input { width: 24px; height: 24px; min-height: 0; flex: none; margin: 0; accent-color: var(--gold); }
+  .consent a { color: var(--gold-text); }
+  .hp { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
+  .error { color: var(--red-text); font-size: 15px; margin: 10px 0; min-height: 1px; }
+  footer { margin-top: 34px; text-align: center; color: var(--faint); font-size: 13px; }
+  footer a { color: var(--gold-text); }
+  .emergency { color: var(--text); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============================== START -->
+  <section id="start" class="center">
+    <img class="logo" src="logo.png" alt="FireQuest Search &amp; Rescue">
+    <h1>How ready is your family for an emergency?</h1>
+    <p class="muted">8 quick questions about fire, medical and road emergencies. Find out where your household stands – and what to do about it.</p>
+    <div class="facts">
+      <div class="fact"><strong>2 min</strong><span>to answer</span></div>
+      <div class="fact"><strong>8</strong><span>questions</span></div>
+      <div class="fact"><strong>Free</strong><span>safety tips</span></div>
+    </div>
+    <button class="btn" id="go" type="button">Start the quiz</button>
+    <p class="small muted" style="margin-top:12px">By FireQuest Search &amp; Rescue · Vanderbijlpark &amp; surrounds</p>
+  </section>
+
+  <!-- ============================== QUESTION -->
+  <section id="quiz" class="hidden" aria-live="polite">
+    <div class="progress">
+      <div class="bar"><i id="bar"></i></div>
+      <span class="count" id="count">1 / 8</span>
+    </div>
+    <div class="eyebrow" id="topic"></div>
+    <h2 id="question"></h2>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <button class="btn gold hidden" id="next" type="button">Next question</button>
+  </section>
+
+  <!-- ============================== RESULT -->
+  <section id="result" class="hidden">
+    <div class="center">
+      <div class="eyebrow">Your result</div>
+      <div class="score" id="ring"><div><div><strong id="scoreNum">0</strong><span id="scoreOf">out of 16</span></div></div></div>
+      <h2 id="tierTitle" style="margin-bottom:8px"></h2>
+      <p class="muted" id="tierText"></p>
+    </div>
+
+    <div id="gapsWrap">
+      <h3>Your top things to fix</h3>
+      <div class="card"><ul class="tips" id="gaps"></ul></div>
+    </div>
+
+    <h3>How FireQuest has your back</h3>
+    <div class="card">
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><b>One press, exact location</b><span>The panic button sends your exact GPS position to our 24/7 control room – no address to explain.</span></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M6 16l1.5-5h9L18 16M7 19.5v-3.5M17 19.5v-3.5"/><path d="M12 3v3M5.5 5.5l2 2M18.5 5.5l-2 2"/></svg>
+        <div><b>Automatic crash detection</b><span>If your phone detects a car accident and you can't respond, we get your location.</span></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 17 4 13.5 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 4-3 7.5-8 11.5z"/><path d="M12 10v5M9.5 12.5h5"/></svg>
+        <div><b>Medical profile</b><span>Allergies, chronic medication and emergency contacts reach responders with every alert.</span></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+        <div><b>Monitored smoke detectors</b><span>When your detector goes off, our control room knows – even when nobody is home. Works over your Wi-Fi; <a href="smoke-detectors.html" style="color:var(--gold-text)">conditions</a>.</span></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 8h4M10 12h4"/></svg>
+        <div><b>No bill to you</b><span>After a fire we claim our response costs from your insurer, at a discounted member rate. Not insured? Members are never chased. <a href="fees.html" style="color:var(--gold-text)">How it works</a></span></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2A5 5 0 0 1 21 19"/></svg>
+        <div><b>The whole family covered</b><span>Up to 4 people on one plan, from <strong style="color:var(--text)">R49 a month</strong>.</span></div>
+      </div>
+    </div>
+
+    <div id="refBox" class="card gold hidden" style="margin-top:18px;text-align:center">
+      <span class="muted small">A FireQuest member sent you this quiz. Their referral code:</span>
+      <div id="refCode" style="color:var(--gold-text);font-size:30px;font-weight:900;letter-spacing:4px;margin:4px 0"></div>
+      <span class="small">Enter this code when you create your FireQuest account.</span>
+    </div>
+
+    <div class="stack" style="margin-top:18px">
+      <a class="btn" href="https://www.firequest.co.za" id="getApp">Get the FireQuest app</a>
+      <a class="btn gold" href="#contact" id="toForm">Book a free safety chat</a>
+    </div>
+
+    <!-- ============================== CONTACT FORM -->
+    <h3 id="contact">Let's talk about your household or business</h3>
+    <p class="muted small">Leave your details and a FireQuest team member will contact you to set up a short meeting – no obligation.</p>
+    <form id="form" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="name" required maxlength="80">
+
+      <label for="f-phone">Cellphone number</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="e.g. 082 123 4567">
+
+      <label for="f-email">Email (optional)</label>
+      <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120">
+
+      <label for="f-area">Suburb or area</label>
+      <input id="f-area" name="area" autocomplete="address-level2" maxlength="80" placeholder="e.g. Vanderbijlpark SE3">
+
+      <label>I'm interested in</label>
+      <div class="chips" role="radiogroup">
+        <label class="chip"><input type="radio" name="interest" value="Household" checked><span>My household</span></label>
+        <label class="chip"><input type="radio" name="interest" value="Business"><span>My business</span></label>
+        <label class="chip"><input type="radio" name="interest" value="Smoke detectors"><span>Smoke detectors</span></label>
+        <label class="chip"><input type="radio" name="interest" value="Not sure yet"><span>Not sure yet</span></label>
+      </div>
+
+      <label>Best time to contact me</label>
+      <div class="chips" role="radiogroup">
+        <label class="chip"><input type="radio" name="time" value="Morning" checked><span>Morning</span></label>
+        <label class="chip"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
+        <label class="chip"><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+      </div>
+
+      <label for="f-msg">Anything we should know? (optional)</label>
+      <textarea id="f-msg" name="message" maxlength="500"></textarea>
+
+      <div class="hp" aria-hidden="true"><label for="f-web">Leave empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <label class="consent">
+        <input type="checkbox" id="f-consent">
+        <span>I agree that FireQuest may contact me about its services and keep my details for that purpose, as set out in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
+      </label>
+
+      <div class="error" id="formError" role="alert"></div>
+      <button class="btn gold" type="submit" id="send">Send my details</button>
+    </form>
+
+    <div id="thanks" class="card gold hidden" style="margin-top:6px">
+      <b style="color:var(--gold-text)">Thank you!</b>
+      <p style="margin:6px 0 0">A FireQuest team member will contact you soon. In an emergency, don't wait – phone <span class="emergency nw">084 455 4357</span>.</p>
+    </div>
+
+    <h3>Know someone who should take this?</h3>
+    <div class="stack">
+      <a class="btn whatsapp" id="share" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4c0-.1-.6-1.3-.8-1.8s-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+        Share the quiz on WhatsApp
+      </a>
+      <button class="btn outline" id="again" type="button">Take the quiz again</button>
+    </div>
+  </section>
+
+  <footer>
+    FireQuest Search &amp; Rescue · Vanderbijlpark &amp; surrounds<br>
+    Emergency: <span class="emergency nw">084 455 4357</span> · <a href="https://www.firequest.co.za">www.firequest.co.za</a><br>
+    <a href="fees.html">Fires and call-outs</a> · <a href="privacy.html">Privacy policy</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var SUPABASE_URL = 'https://pwlgbvzslpidlidhjzeo.supabase.co';
+  var KEY = 'sb_publishable_eF7a_6tCE8UmLoPbPMi3RQ_T8zd8U4P'; // public app key (same as in the app)
+  var QUIZ_URL = 'https://www.firequest.co.za/quiz';
+  var SOURCE = (new URLSearchParams(location.search).get('src') || 'direct').slice(0, 40);
+  // Referral code of the FireQuest member who shared the quiz from the app (?ref=FQxxxx).
+  var REF = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^FQ[A-Z0-9]{4}$/.test(REF)) REF = '';
+
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#D9BE7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+
+  // points: 2 = well prepared, 1 = partly, 0 = at risk
+  var Q = [
+    {
+      topic: 'Fire at home',
+      q: 'Does your home have working smoke alarms?',
+      a: [['Yes – and we tested them this month', 2], ["Yes, but I'm not sure they still work", 1], ['No', 0]],
+      tip: 'Most deadly house fires happen at night while people sleep. A working smoke alarm wakes you while there is still time to get out. Test it monthly.',
+      helps: 'FireQuest can monitor Wi-Fi smoke detectors: when one goes off, our control room is alerted – even when nobody is home.',
+      gap: 'Fit smoke alarms and test them every month.'
+    },
+    {
+      topic: 'Fire at home',
+      q: 'Fire safety experts say you may have as little as 2 minutes to get out of a burning house. Does your family have an escape plan?',
+      a: [['Yes, and we have practised it', 2], ['We have talked about it', 1], ['No', 0]],
+      tip: 'Agree on two ways out of every room and one meeting place outside. Practise it with the children – in the dark, smoke makes even your own home unfamiliar.',
+      helps: 'Get out first. One press of the FireQuest panic button – even on the way out – alerts our crew with your exact location.',
+      gap: 'Make a family escape plan and practise it once.'
+    },
+    {
+      topic: 'Kitchen fire',
+      q: 'Oil in a pot catches fire on the stove. What do you do?',
+      a: [['Switch off the stove and cover the pot with a lid or damp cloth', 2], ['Throw water on it', 0], ['Carry the pot outside', 0]],
+      tip: 'Never throw water on burning oil – it turns into a fireball. Never carry the pot either. Switch off the heat, smother the flames, and leave the lid on until it has cooled down.',
+      helps: 'If the fire spreads, get everyone out and press the FireQuest panic button.',
+      gap: 'Keep a lid and a fire blanket within reach of the stove.'
+    },
+    {
+      topic: 'Getting help fast',
+      q: 'In an emergency, could you give responders your exact location in a few seconds – at night, on a smallholding or next to a road?',
+      a: [['Yes, easily – anywhere', 2], ['At home probably, elsewhere not', 1], ['Not quickly', 0]],
+      tip: "Under stress it is hard to explain where you are – and every minute responders spend searching for your gate is a minute lost. The faster FireQuest can find you, the better our chance of saving your life and your home.",
+      helps: 'The FireQuest panic button sends your exact GPS location to our control room. No address to explain.',
+      gap: 'Make sure help can find you in seconds – not minutes.'
+    },
+    {
+      topic: 'Getting help fast',
+      q: 'Does everyone in your household know who to call in an emergency – and is that number saved in their phone?',
+      a: [['Yes, everyone', 2], ['Some of us', 1], ['No', 0]],
+      tip: 'Children, grandparents and domestic workers should all know what to do. Panic makes people forget numbers they know well.',
+      helps: 'With FireQuest, nobody needs to remember a number: one press alerts our 24/7 control room. Up to 4 people on one plan.',
+      gap: 'Make sure every person in the house knows how to call for help.'
+    },
+    {
+      topic: 'Medical emergency',
+      q: 'If a family member collapsed, would responders know their allergies, chronic medication and medical aid?',
+      a: [['Yes – it is written down and easy to find', 2], ['Only I know it', 1], ['No', 0]],
+      tip: 'Allergies and chronic medication change how responders treat a patient. If the only person who knows is the one who collapsed, that information is lost.',
+      helps: "Your FireQuest medical profile – allergies, medication, conditions, medical aid and emergency contacts – goes to the control room with every alert.",
+      gap: "Write down each person's allergies, medication and medical aid."
+    },
+    {
+      topic: 'On the road',
+      q: "You're in a car accident and can't move or call. How would anyone know where you are?",
+      a: [['My phone has automatic crash detection', 2], ['Someone at home knows my route', 1], ['I would have to hope someone stops', 0]],
+      tip: 'After a serious accident you may be unconscious or trapped – and at night, on a quiet road, nobody may stop for a long time.',
+      helps: 'FireQuest crash detection: your phone detects a crash and rings for 30 seconds. If you do not tap I\'M OK, our control room gets your location.',
+      gap: 'Have a way to call for help when you cannot make the call yourself.'
+    },
+    {
+      topic: 'Equipment',
+      q: 'Do you have a fire extinguisher or fire blanket at home – and do you know how to use it?',
+      a: [['Yes, and I know how to use it', 2], ['I have one, but have never used it', 1], ['No', 0]],
+      tip: 'Keep a fire blanket in the kitchen and an extinguisher near an exit. Have it serviced every year, and only fight a small fire with your back to a way out.',
+      helps: 'Ask FireQuest about home fire safety advice when we meet.',
+      gap: 'Get a fire blanket and extinguisher – and learn how to use them.'
+    }
+  ];
+  var MAX = Q.length * 2;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var i = 0, answers = [], score = 0;
+
+  function show(id) {
+    ['start', 'quiz', 'result'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+    window.scrollTo(0, 0);
+  }
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+  function renderQuestion() {
+    var item = Q[i];
+    $('bar').style.width = (i / Q.length * 100) + '%';
+    $('count').textContent = (i + 1) + ' / ' + Q.length;
+    $('topic').textContent = item.topic;
+    $('question').textContent = item.q;
+    $('feedback').className = 'feedback hidden';
+    $('next').classList.add('hidden');
+    var box = $('options');
+    box.innerHTML = '';
+    item.a.forEach(function (opt, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = opt[0];
+      b.addEventListener('click', function () { choose(k, b); });
+      box.appendChild(b);
+    });
+  }
+
+  function choose(k, btn) {
+    var item = Q[i];
+    var pts = item.a[k][1];
+    answers[i] = pts;
+    Array.prototype.forEach.call($('options').children, function (b) { b.disabled = true; });
+    btn.classList.add('chosen');
+    var kind = pts === 2 ? 'good' : pts === 1 ? 'warn' : 'bad';
+    var verdict = pts === 2 ? 'Well done.' : pts === 1 ? 'Good start – but there is a gap.' : 'This could put your family at risk.';
+    if (i === 2) verdict = pts === 2 ? 'Correct!' : 'Dangerous – please never do this.';
+    var fb = $('feedback');
+    fb.className = 'feedback ' + kind;
+    fb.innerHTML = '<div class="verdict">' + esc(verdict) + '</div><div>' + esc(item.tip) + '</div>' +
+      '<div class="helps">' + ICON + '<div>' + esc(item.helps) + '</div></div>';
+    var next = $('next');
+    next.textContent = i === Q.length - 1 ? 'See my result' : 'Next question';
+    next.classList.remove('hidden');
+    next.focus({ preventScroll: true });
+    fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderResult() {
+    score = answers.reduce(function (s, p) { return s + p; }, 0);
+    var pct = Math.round(score / MAX * 100);
+    var tier;
+    if (score >= 13) tier = ['Well prepared', 'Your household is ahead of most. A few small steps – and a fast way to call for help – make it even safer.', 'var(--green)'];
+    else if (score >= 8) tier = ['Good start – some gaps', 'You have the basics, but in a real emergency the gaps below could cost precious minutes.', 'var(--gold)'];
+    else tier = ['Your household is at risk', "Don't worry – most families score here. The good news: each gap below is easy to fix.", 'var(--red)'];
+    $('ring').style.setProperty('--pct', pct);
+    $('ring').style.setProperty('--ring', tier[2]);
+    $('scoreNum').textContent = score;
+    $('scoreOf').textContent = 'out of ' + MAX;
+    $('tierTitle').textContent = tier[0];
+    $('tierText').textContent = tier[1];
+    var gaps = Q.map(function (q, k) { return { q: q, p: answers[k] }; })
+      .filter(function (g) { return g.p < 2; })
+      .sort(function (a, b) { return a.p - b.p; })
+      .slice(0, 3);
+    $('gapsWrap').classList.toggle('hidden', gaps.length === 0);
+    $('gaps').innerHTML = gaps.map(function (g, n) {
+      return '<li><b>' + (n + 1) + '.</b><span>' + esc(g.q.gap) + '</span></li>';
+    }).join('');
+    $('bar').style.width = '100%';
+    var text = 'How ready is your family for an emergency? I scored ' + score + '/' + MAX +
+      " on FireQuest's 2-minute quiz. Try it: " + QUIZ_URL + '?src=share' + (REF ? '&ref=' + REF : '');
+    $('share').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    if (REF) { $('refCode').textContent = REF; $('refBox').classList.remove('hidden'); }
+    show('result');
+  }
+
+  $('go').addEventListener('click', function () { i = 0; answers = []; renderQuestion(); show('quiz'); });
+  $('next').addEventListener('click', function () {
+    if (i < Q.length - 1) { i++; renderQuestion(); window.scrollTo(0, 0); } else renderResult();
+  });
+  $('again').addEventListener('click', function () { i = 0; answers = []; renderQuestion(); show('quiz'); });
+
+  // ---------------------------------------------------------------- contact form
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('formError');
+    err.textContent = '';
+    if ($('f-web').value) return; // spam bot
+    var name = $('f-name').value.trim();
+    var phone = $('f-phone').value.trim();
+    if (name.length < 2) { err.textContent = 'Please type your name.'; $('f-name').focus(); return; }
+    if (phone.replace(/\D/g, '').length < 9) { err.textContent = 'Please type a valid cellphone number.'; $('f-phone').focus(); return; }
+    if (!$('f-consent').checked) { err.textContent = 'Please tick the box to agree that FireQuest may contact you.'; return; }
+    var pick = function (n) { var el = document.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; };
+    var btn = $('send');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    fetch(SUPABASE_URL + '/rest/v1/rpc/submit_lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({
+        p_name: name, p_phone: phone, p_email: $('f-email').value.trim(), p_area: $('f-area').value.trim(),
+        p_interest: pick('interest'), p_best_time: pick('time'), p_message: $('f-msg').value.trim(),
+        p_score: answers.length === Q.length ? score : null, p_max: MAX, p_answers: answers,
+        p_source: SOURCE, p_consent: true, p_ref: REF || null
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (body) {
+        if (!r.ok) throw new Error((body && body.message) || 'Something went wrong. Please try again.');
+      });
+    }).then(function () {
+      $('form').classList.add('hidden');
+      $('thanks').classList.remove('hidden');
+      $('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function (x) {
+      err.textContent = x.message || 'Could not send. Check your internet connection and try again.';
+      btn.disabled = false;
+      btn.textContent = 'Send my details';
+    });
+  });
+
+  $('toForm').addEventListener('click', function (e) {
+    e.preventDefault();
+    $('contact').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function () { $('f-name').focus({ preventScroll: true }); }, 500);
+  });
+})();
+</script>
+</body>
+</html>
