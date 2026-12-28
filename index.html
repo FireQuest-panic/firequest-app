@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F0F10">
+<title>FireQuest Search &amp; Rescue</title>
+<script>
+  // Family invites from the app link here with ?code=…: send them to the app download page.
+  if (/[?&]code=/.test(location.search)) location.replace('app.html' + location.search);
+</script>
+<meta name="description" content="FireQuest Search & Rescue – 24/7 fire, medical and vehicle accident response in the Vaal Triangle. Panic app from R49 a month.">
+<meta property="og:title" content="FireQuest Search & Rescue – No matter the emergency, we have you covered">
+<meta property="og:description" content="24/7 fire, medical and accident response in the Vaal Triangle. One press of the FireQuest panic app sends your exact location to our control room.">
+<meta property="og:image" content="https://firequest-panic.github.io/firequest-app/photo-engine.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0F0F10; --ink-2: #17171A; --ink-3: #222125; --line-d: #2E2C28;
+    --paper: #F6F3EC; --paper-2: #FFFFFF; --line: #E4DED1; --text: #1A1A1C; --text-2: #5B574F;
+    --on-dark: #F4F1EA; --on-dark-2: #A8A39A;
+    --gold: #B99B52; --gold-text: #D9BE7E; --gold-deep: #262014; --gold-ink: #7A6430;
+    --red: #D42F35; --red-press: #B5242A; --red-soft: #FBE9E9;
+    --green: #2F9E6A;
+    --radius: 18px;
+    --wrap: 1160px;
+    --head: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.02; margin: 0; letter-spacing: 0.005em; }
+  h1 { font-size: clamp(42px, 6.4vw, 70px); font-weight: 800; text-transform: uppercase; }
+  h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; text-transform: uppercase; }
+  h3 { font-size: 26px; font-weight: 700; }
+  p { margin: 0 0 14px; }
+  .eyebrow { font-family: var(--body); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; display: block; }
+  .dark .eyebrow { color: var(--gold-text); }
+  section { padding: 88px 0; }
+  .dark { background: var(--ink); color: var(--on-dark); }
+  .dark p { color: var(--on-dark-2); }
+  .lead { font-size: 19px; color: var(--text-2); max-width: 640px; }
+  .dark .lead { color: var(--on-dark-2); }
+  .section-head { max-width: 720px; margin-bottom: 44px; }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-head.center .lead { margin: 14px auto 0; }
+  .section-head .lead { margin-top: 14px; }
+  .nw { white-space: nowrap; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 999px; font: 700 17px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; transition: background .15s, transform .15s; }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: var(--red-press); }
+  .btn-gold { background: var(--gold); color: #111214; }
+  .btn-gold:hover { background: #A3884A; }
+  .btn-ghost { background: transparent; color: var(--on-dark); border: 1.5px solid rgba(244,241,234,.35); }
+  .btn-ghost:hover { border-color: var(--gold-text); color: var(--gold-text); }
+  .btn-white { background: #fff; color: var(--red); }
+  .btn-wa { background: #1F8F4E; color: #fff; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(15,15,16,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-d); }
+  .top .wrap { display: flex; align-items: center; gap: 18px; height: 80px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--on-dark); }
+  .brand img { width: 58px; height: 58px; }
+  .brand b { font-family: var(--head); font-size: 27px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; }
+  .brand small { display: block; font-size: 10.5px; letter-spacing: 0.2em; color: var(--gold-text); text-transform: uppercase; margin-top: 3px; font-weight: 600; }
+  nav.links { display: flex; gap: 24px; margin-left: auto; }
+  nav.links a { color: var(--on-dark-2); text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav.links a:hover { color: var(--on-dark); }
+  .call-pill { margin-left: 8px; min-height: 42px; padding: 0 16px; font-size: 15px; }
+  .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line-d); color: var(--on-dark); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; }
+  .menu-btn svg { width: 22px; height: 22px; }
+  .mobile-nav { display: none; }
+  @media (max-width: 920px) {
+    nav.links, .call-pill.desk { display: none; }
+    .menu-btn { display: inline-grid; place-items: center; }
+    .mobile-nav.open { display: grid; gap: 2px; padding: 8px 20px 18px; border-top: 1px solid var(--line-d); }
+    .mobile-nav a { color: var(--on-dark); text-decoration: none; padding: 12px 0; font-weight: 600; border-bottom: 1px solid var(--line-d); }
+    .mobile-nav .btn { margin-top: 12px; }
+  }
+
+  /* hero */
+  .hero { padding: 72px 0 0; background: radial-gradient(1200px 500px at 85% -10%, rgba(212,47,53,.22), transparent 60%), var(--ink); color: var(--on-dark); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 span { color: var(--red); display: block; }
+  .hero h1 span.gold { color: var(--gold-text); }
+  .hero .lead { margin: 22px 0 30px; font-size: 20px; }
+  .hero-media { position: relative; }
+  .hero-media img { border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 90px rgba(212,47,53,.25); border: 1px solid var(--line-d); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .badge-float { position: absolute; left: -18px; top: -26px; background: var(--red); color: #fff; padding: 16px 22px; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+  .badge-float b { font-family: var(--head); font-size: 40px; display: block; line-height: 1; }
+  .badge-float span { font-size: 14px; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 84px; border-top: 1px solid var(--line-d); }
+  .stat { padding: 30px 12px 34px; text-align: center; border-right: 1px solid var(--line-d); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-family: var(--head); font-size: 48px; color: var(--red); line-height: 1; font-weight: 800; }
+  .stat span { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); font-weight: 600; }
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .badge-float { left: 10px; top: -22px; }
+    .stats { grid-template-columns: repeat(2, 1fr); margin-top: 64px; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line-d); }
+    .stat b { font-size: 38px; }
+    .stat span { font-size: 11.5px; line-height: 1.4; display: block; margin-top: 6px; }
+    .badge-float { padding: 10px 14px; border-radius: 12px; }
+    .badge-float b { font-size: 28px; }
+    .badge-float span { font-size: 12px; }
+    .hero .lead { font-size: 18px; }
+  }
+
+  /* cards */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 1000px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } .grid-2 { gap: 40px; } }
+  @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
+  .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; }
+  .card p { color: var(--text-2); font-size: 16px; margin: 10px 0 0; }
+  .icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: var(--red-soft); color: var(--red); margin-bottom: 20px; }
+  .icon svg { width: 28px; height: 28px; }
+  .dark .card { background: var(--ink-2); border-color: var(--line-d); }
+  .dark .card p { color: var(--on-dark-2); }
+  .dark .icon { background: var(--gold-deep); color: var(--gold-text); }
+
+  /* app */
+  .feature-list { display: grid; gap: 18px; margin: 28px 0 32px; }
+  .feature { display: flex; gap: 16px; }
+  .feature .icon { margin: 0; width: 46px; height: 46px; flex: none; }
+  .feature .icon svg { width: 24px; height: 24px; }
+  .feature b { display: block; color: var(--on-dark); font-size: 17px; }
+  .feature span { color: var(--on-dark-2); font-size: 15.5px; }
+  .phone { width: min(320px, 86vw); margin: 0 auto; padding: 34px 0 0 !important; overflow: hidden; border-radius: 44px; background: #050506; border: 10px solid #26252A; box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 1px #3a383d; padding: 26px 18px 18px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .phone::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 82px; height: 18px; border-radius: 10px; background: #26252A; }
+  .phone .screen { width: 100%; height: auto; display: block; border-radius: 0 0 32px 32px; }
+  .phone .p-top { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--on-dark); font-family: var(--head); font-size: 22px; text-transform: uppercase; }
+  .phone .p-top img { width: 30px; }
+  .phone .p-sub { color: var(--on-dark-2); font-size: 12.5px; margin: -4px 0 4px; }
+  .pbtn { border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; font-size: 17px; }
+  .pbtn small { display: block; font-weight: 500; font-size: 12px; opacity: .85; }
+  .pbtn svg { width: 30px; height: 30px; flex: none; }
+  .pbtn.fire { background: var(--red); min-height: 150px; font-size: 21px; }
+  .pbtn.med { background: #1E5FA8; }
+  .pbtn.car { background: #C46A12; }
+  .phone .p-hold { text-align: center; color: var(--on-dark-2); font-size: 12px; }
+
+  /* plans */
+  .plan { display: flex; flex-direction: column; position: relative; }
+  .plan .tag { position: absolute; top: -13px; left: 24px; background: var(--gold); color: #111214; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+  .plan .tag.soon { background: var(--ink); color: var(--gold-text); }
+  .plan.best { border: 2px solid var(--gold); box-shadow: 0 20px 50px rgba(122,100,48,.14); }
+  .plan h3 { font-size: 30px; text-transform: uppercase; margin-top: 4px; }
+  .plan .who { color: var(--text-2); font-size: 15px; margin-top: 4px; }
+  .price { margin: 20px 0 6px; font-family: var(--head); font-weight: 800; font-size: 58px; line-height: 1; }
+  .price small { font-family: var(--body); font-size: 16px; color: var(--text-2); font-weight: 500; }
+  .price-note { font-size: 14px; color: var(--gold-ink); font-weight: 600; min-height: 22px; }
+  .plan ul { list-style: none; padding: 0; margin: 20px 0 26px; display: grid; gap: 10px; font-size: 15.5px; }
+  .plan li { display: flex; gap: 10px; }
+  .plan li svg { width: 20px; height: 20px; flex: none; color: var(--green); margin-top: 3px; }
+  .plan .btn { margin-top: auto; }
+  .plan-cta { margin-top: auto; display: grid; gap: 10px; text-align: center; }
+  .plan-cta .btn { margin-top: 0; }
+  .plan-alt { color: var(--gold-ink); font-weight: 700; font-size: 15px; text-decoration: none; padding: 6px; }
+  .refer { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; background: var(--ink); color: var(--on-dark); border-radius: var(--radius); padding: 22px 26px; }
+  .refer svg { width: 34px; height: 34px; color: var(--gold-text); flex: none; }
+  .refer div { flex: 1; min-width: 240px; }
+  .refer b { color: var(--gold-text); font-size: 18px; }
+  .refer p { margin: 2px 0 0; color: var(--on-dark-2); font-size: 15.5px; }
+
+  /* no bill */
+  .nobill { background: var(--gold-deep); border: 1px solid var(--gold); border-radius: 24px; padding: 40px; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; color: var(--on-dark); }
+  .nobill .big { width: 74px; height: 74px; border-radius: 20px; background: var(--gold); color: #111214; display: grid; place-items: center; }
+  .nobill .big svg { width: 40px; height: 40px; }
+  .nobill h2 { font-size: clamp(32px, 4vw, 44px); color: var(--gold-text); }
+  .nobill p { color: var(--on-dark); margin: 10px 0 0; max-width: 680px; }
+  @media (max-width: 860px) { .nobill { grid-template-columns: 1fr; padding: 30px 24px; } }
+
+  /* steps */
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { position: relative; padding-top: 74px; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: 22px; left: 26px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold-text); color: var(--gold-text); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .step h3 { font-size: 24px; color: var(--on-dark); }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  /* area */
+  .area { border-radius: var(--radius); padding: 32px 30px; }
+  .area.primary { background: var(--red); color: #fff; }
+  .area.primary p { color: rgba(255,255,255,.9); }
+  .area.primary .icon { background: rgba(255,255,255,.16); color: #fff; }
+  .area h3 { font-size: 34px; text-transform: uppercase; }
+  .area p { margin-top: 12px; }
+
+  /* quiz band */
+  .quiz-band { background: linear-gradient(120deg, #1d1a14, var(--ink) 60%); }
+  .quiz-band .wrap { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+  .quiz-band h2 { font-size: clamp(34px, 4.4vw, 50px); }
+  .quiz-band .meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; color: var(--gold-text); font-weight: 600; font-size: 15px; }
+  @media (max-width: 860px) { .quiz-band .wrap { grid-template-columns: 1fr; } }
+
+  /* about */
+  .about-img { position: relative; }
+  .about-img img { border-radius: 22px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .checks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .checks li { display: flex; gap: 12px; font-weight: 500; }
+  .checks svg { width: 24px; height: 24px; color: var(--red); flex: none; }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 12px; }
+  .gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: 16px; background: var(--ink-3); cursor: zoom-in; }
+  .gallery figure.wide { grid-column: span 2; }
+  .gallery figure.tall { grid-row: span 2; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .gallery figure:hover img { transform: scale(1.04); }
+  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 12px; background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; font-size: 14px; font-weight: 600; }
+  @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; } }
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 12px; }
+  .lightbox p { position: absolute; bottom: 22px; left: 20px; right: 20px; text-align: center; color: #fff; margin: 0; }
+  .lightbox button { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 26px; cursor: pointer; }
+
+  /* contact */
+  .contact { background: var(--red); color: #fff; }
+  .contact h2 { font-size: clamp(42px, 6vw, 68px); }
+  .contact .lead { color: rgba(255,255,255,.9); margin: 16px 0 28px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .contact-ways { display: grid; gap: 12px; max-width: 420px; }
+  .contact-ways .btn { width: 100%; }
+  .contact-ways .btn-line { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+  .form-card { background: var(--paper-2); color: var(--text); border-radius: 22px; padding: 30px 28px; box-shadow: 0 30px 70px rgba(0,0,0,.25); }
+  .form-card h3 { font-size: 30px; text-transform: uppercase; }
+  .form-card .sub { color: var(--text-2); font-size: 15px; margin-top: 6px; }
+  form label { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 6px; color: var(--text); }
+  form input, form select, form textarea { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 16px; color: var(--text); }
+  form textarea { min-height: 84px; resize: vertical; }
+  form input:focus, form select:focus, form textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+  .consent { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; font-size: 14px; color: var(--text-2); font-weight: 400; }
+  .consent input { width: 22px; height: 22px; min-height: 0; flex: none; margin: 1px 0 0; accent-color: var(--red); }
+  .hp { position: absolute; left: -5000px; }
+  .form-error { color: var(--red); font-size: 15px; min-height: 1px; margin-bottom: 8px; }
+  .thanks { display: none; background: #EAF6EF; border: 1px solid #BFE3CE; color: #1E5E3F; padding: 16px; border-radius: 14px; margin-top: 16px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  footer.foot { background: #08080A; color: var(--on-dark-2); padding: 48px 0 36px; font-size: 15px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  .foot h4 { color: var(--on-dark); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
+  .foot a { color: var(--on-dark-2); text-decoration: none; display: block; padding: 4px 0; }
+  .foot a.brand { display: inline-flex; }
+  .foot a:hover { color: var(--gold-text); }
+  .foot .copy { border-top: 1px solid var(--line-d); margin-top: 34px; padding-top: 20px; font-size: 13.5px; }
+  @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  /* urgency */
+  .alert-strip { display: block; background: var(--red); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; text-align: center; padding: 9px 16px; letter-spacing: .02em; }
+  .alert-strip .dot, .live .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fff; margin-right: 8px; vertical-align: 1px; animation: pulse 1.4s infinite; }
+  .live { display: inline-flex; align-items: center; gap: 2px; padding: 7px 14px; border-radius: 999px; background: rgba(212,47,53,.15); border: 1px solid rgba(212,47,53,.5); color: #FF8A8E; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
+  .live .dot { background: var(--red); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+  .btn-pulse { animation: ring 2s infinite; }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(212,47,53,.6); } 70% { box-shadow: 0 0 0 16px rgba(212,47,53,0); } 100% { box-shadow: 0 0 0 0 rgba(212,47,53,0); } }
+  .hero-logo { display: block; width: 132px; height: auto; margin: 0 auto 18px; filter: drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+  .urgent-band { background: var(--ink-2); border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); padding: 46px 0; color: var(--on-dark); }
+  .urgent-band .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .urgent-band b { display: block; font-family: var(--head); font-size: 46px; line-height: 1; color: var(--red); font-weight: 800; text-transform: uppercase; }
+  .urgent-band p { color: var(--on-dark-2); margin: 8px 0 0; font-size: 15.5px; }
+  @media (max-width: 860px) { .urgent-band .wrap { grid-template-columns: 1fr; gap: 22px; } }
+  .call-bar { display: none; }
+  @media (max-width: 920px) {
+    .call-bar { display: flex; opacity: 0; pointer-events: none; transform: translateY(20px); transition: opacity .25s, transform .25s; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; min-height: 58px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.45); font-size: 18px; }
+    body { padding-bottom: 84px; }
+    .call-bar.show { opacity: 1; pointer-events: auto; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .alert-strip .dot, .live .dot, .btn-pulse { animation: none; } }
+  /* All buttons centred (requested 7 Dec) */
+  .btn-row, .contact-ways { justify-content: center; }
+  .contact-ways { margin-inline: auto; }
+  .quiz-band .wrap > .btn { justify-self: center; }
+  /* Smoke detector request form (pop-up) */
+  dialog.det { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 0; border-radius: 22px; padding: 0; background: var(--paper-2); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  dialog.det::backdrop { background: rgba(0,0,0,.75); }
+  .det-in { padding: 26px 22px 24px; position: relative; }
+  .det-in h3 { font-size: 26px; text-transform: uppercase; margin: 0 40px 6px 0; }
+  .det-in .sub { color: var(--text-2); font-size: 15px; margin: 0; }
+  .det-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.06); font-size: 24px; cursor: pointer; color: var(--text); }
+  /* Quiz made more visible (7 Dec) */
+  .quiz-band { background: linear-gradient(120deg, #C9A85A, var(--gold) 55%, #A88A44); color: #111; }
+  .quiz-band .eyebrow { color: #3a2d0f; }
+  .quiz-band h2 { color: #111; }
+  .quiz-band .meta { color: #2b2210; }
+  .quiz-btn { min-height: 62px; padding: 0 34px; font-size: 19px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  @media (max-width: 860px) { .quiz-band .wrap { text-align: center; } .quiz-band .meta { justify-content: center; } .quiz-btn { width: 100%; max-width: 420px; } }
+  .hero-quiz { display: block; text-align: center; margin-top: 18px; color: var(--on-dark-2); text-decoration: none; font-size: 16px; }
+  .hero-quiz b { color: var(--gold-text); }
+  .nav-quiz { color: var(--gold-text) !important; font-weight: 700; }
+  .plan-quote { display: block; color: var(--text-2); font-size: 14px; text-decoration: none; padding: 4px 6px 0; }
+  .plan-quote b { color: var(--red); }
+</style>
+</head>
+<body>
+
+<a class="alert-strip" href="tel:0844554357"><span class="dot"></span>EMERGENCY? Call 084 455 4357 – our control room is on call 24/7</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="FireQuest home">
+      <img src="logo.png" alt="">
+      <span><b>FireQuest</b><small>Search &amp; Rescue</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#app">Panic app</a>
+      <a href="#plans">Plans</a>
+      <a href="#detectors">Smoke detectors</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="quiz.html?src=website" class="nav-quiz">Quiz</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-red call-pill desk" href="tel:0844554357">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      084 455 4357
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#app">Panic app</a>
+    <a href="#plans">Plans &amp; prices</a>
+    <a href="#detectors">Smoke detectors</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About us</a>
+    <a href="quiz.html?src=website" class="nav-quiz">Take the emergency quiz</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-red" href="tel:0844554357">Emergency: 084 455 4357</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <img class="hero-logo" src="logo.png" alt="FireQuest Search &amp; Rescue badge">
+        <div class="live"><span class="dot"></span>Control room live · 24/7</div>
+        <h1>When seconds matter <span class="gold">FireQuest responds</span></h1>
+        <p class="lead">In a house fire you may have as little as <b style="color:var(--on-dark)">2 minutes</b> to get out. FireQuest responds to fires, medical emergencies and vehicle accidents across the Vaal Triangle – and our panic app sends our crew your exact location with one press.</p>
+        <div class="btn-row">
+          <a class="btn btn-red btn-pulse" href="tel:0844554357">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            Emergency: 084 455 4357
+          </a>
+          <a class="btn btn-ghost" href="#app">Get the panic app</a>
+        </div>
+        <a class="hero-quiz" href="quiz.html?src=website">How ready is your family? <b>Take the 2-minute quiz ›</b></a>
+      </div>
+      <div class="hero-media">
+        <img src="photo-equipment.jpg" alt="FireQuest response vehicle with firefighting, medical and water rescue equipment laid out: No matter the emergency, we have you covered">
+        <div class="badge-float"><b>15+</b><span>years protecting communities</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>&lt; 10 min</b><span>Average response</span></div>
+      <div class="stat"><b>24/7</b><span>Always on call</span></div>
+      <div class="stat"><b>100+</b><span>Incidents resolved</span></div>
+      <div class="stat"><b>15+</b><span>Years of experience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<div class="urgent-band">
+  <div class="wrap">
+    <div><b>2 minutes</b><p>is all the time you may have to escape a burning house.</p></div>
+    <div><b>Don't lose minutes</b><p>Panic makes it hard to give directions, and every minute spent searching is a minute lost. With one press, FireQuest knows exactly where you are and is on the way. The faster we find you, the better our chance of saving your life.</p></div>
+    <div><b>1 press</b><p>of the FireQuest panic app sends your exact location to our control room. No address to explain.</p></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<!-- QUIZ -->
+<section class="quiz-band">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Free 2-minute quiz</span>
+      <h2>How ready is your family for an emergency?</h2>
+      <div class="meta"><span>8 questions</span><span>Instant score</span><span>Free safety tips</span></div>
+    </div>
+    <a class="btn btn-red btn-pulse quiz-btn" href="quiz.html?src=website">Take the free quiz ›</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">What we do</span>
+      <h2>Our services</h2>
+      <p class="lead">Comprehensive fire and emergency response, tailored to your home, family and business.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-7 0-4.5-4-7.5-5-11-2.5 2-3.5 4.5-3 7-1.5-.5-2.5-2-2.5-3.5C6 9.5 5 12 5 15c0 4.2 3 7 7 7z"/></svg></div>
+        <h3>Fire suppression</h3>
+        <p>Rapid deployment of trained firefighters and equipment to structural, vehicle, thatch and veld fires.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6A5 5 0 0 0 12 5.5a5 5 0 0 0-8.8 3.1c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M4 12h4l2-3 3 6 2-3h5"/></svg></div>
+        <h3>Emergency medical</h3>
+        <p>First-responder medical care until the ambulance arrives, including CPR and trauma stabilisation.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-6h14l2 6v5h-2.5M5.5 18H3v-5h18"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/><path d="M9.5 18h5"/></svg></div>
+        <h3>Vehicle accidents</h3>
+        <p>Rapid response to road accidents: vehicle extrication, scene safety and casualty stabilisation.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
+        <h3>Commercial protection</h3>
+        <p>Dedicated fire risk management and rapid response for businesses, factories and warehouses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" class="dark">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow">FireQuest panic app</span>
+      <h2>Help with one press – <span style="color:var(--red)">no need to explain where you are.</span></h2>
+      <div class="feature-list">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><b>Exact GPS location</b><span>Hold the Fire, Medical or Vehicle button for 2 seconds: our 24/7 control room sees exactly where you are – at home, on the road or on a smallholding.</span></div>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16h16M6 16l1.5-5h9L18 16M7 19.5v-3.5M17 19.5v-3.5"/><path d="M12 3v3M5.5 5.5l2 2M18.5 5.5l-2 2"/></svg></div>
+          <div><b>Automatic crash detection</b><span>Your phone detects a car accident and rings for 30 seconds. If you can't tap I'M OK, we get your location.</span></div>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4H9z"/><path d="M5 5h3M16 5h3v16H5V5"/><path d="M12 11v6M9 14h6"/></svg></div>
+          <div><b>Medical profile</b><span>Allergies, chronic medication, medical aid and emergency contacts reach responders with every alert.</span></div>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2A5 5 0 0 1 21 19"/></svg></div>
+          <div><b>The whole household</b><span>Up to 4 people on one plan. Family members sign in with their cellphone number and a PIN.</span></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="app.html" id="getApp">Download the app</a>
+        <a class="btn btn-ghost" href="#plans">See plans &amp; prices</a>
+      </div>
+      <p style="margin-top:14px;font-size:14px">Android phones. From R49 a month.</p>
+    </div>
+    <div aria-hidden="true">
+      <div class="phone">
+        <img class="screen" src="app-screen.jpg" alt="The FireQuest app: Medical, Vehicle accident and Fire &amp; rescue buttons – press and hold for 2 seconds to send an alert">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Plans &amp; prices</span>
+      <h2>Protection that costs less than a cup of coffee</h2>
+      <p class="lead">Month to month by debit order through PayFast. Cancel any time.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card plan best">
+        <span class="tag">Most popular</span>
+        <h3>App only</h3>
+        <div class="who">Your household · up to 4 people</div>
+        <div class="price">R49<small> / month</small></div>
+        <div class="price-note">Sign up before 31 Jan 2027 · R75 a month from 1 Feb 2027</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Fire, Medical and Vehicle panic buttons</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Automatic crash detection</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Medical profile for every person</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>24/7 FireQuest control room</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>No bill to you after a fire</li>
+        </ul>
+        <a class="btn btn-red" href="app.html">Get the app</a>
+      </div>
+      <div class="card plan">
+        <span class="tag soon">New</span>
+        <h3>Protected</h3>
+        <div class="who">App only + monitored smoke detectors</div>
+        <div class="price">+R25<small> / detector / month</small></div>
+        <div class="price-note">Wi-Fi smoke detectors R799 once-off each, installed</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Everything in App only</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Smoke alarms go straight to our control room</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Protection even when nobody is home</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Installed and tested by FireQuest</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sign up now, add detectors any time in the app</li>
+        </ul>
+        <p style="font-size:13px;margin:-12px 0 18px">Works over your Wi-Fi – test monthly. <a href="smoke-detectors.html">Conditions</a></p>
+        <div class="plan-cta">
+          <a class="btn btn-gold" href="app.html">Sign up in the app</a>
+          <a class="plan-alt" href="#contact" data-detectors>Or ask us about detectors first ›</a>
+        </div>
+      </div>
+      <div class="card plan">
+        <h3>Business</h3>
+        <div class="who">Shops, offices, factories · up to 10 employees</div>
+        <div class="price">R600<small> / month</small></div>
+        <div class="price-note">+ R25 per monitored smoke detector</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Covers your business of up to 10 employees</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Panic app for up to 4 people</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Fire risk management advice</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Rapid response to your premises</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Response costs claimed from your insurer</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sign up now, add smoke detectors any time in the app</li>
+        </ul>
+        <div class="plan-cta">
+          <a class="btn btn-gold" href="app.html">Sign up in the app</a>
+          <a class="plan-alt" href="#contact" data-business>Or talk to us first ›</a>
+          <a class="plan-quote" href="#contact" data-business-quote>More than 10 employees? <b>Ask for a quotation&nbsp;›</b></a>
+        </div>
+      </div>
+    </div>
+    <div class="refer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+      <div>
+        <b>Refer 2 friends, keep R49 for all of 2027</b>
+        <p>Share your referral code from the app. When 2 new households join and pay before 31 January 2027, you stay on R49 for the app (plus R25 per monitored smoke detector).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NO BILL -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="nobill">
+      <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 8h4M10 12h4"/></svg></div>
+      <div>
+        <h2>No bill to you</h2>
+        <p>If we respond to a fire at your property, we claim our response costs directly from your insurer – most home and business policies include &ldquo;fire brigade charges&rdquo; cover. Members get a discounted rate, and if you&rsquo;re not insured, we won&rsquo;t chase you. We still come.</p>
+      </div>
+      <a class="btn btn-gold" href="fees.html">How it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- SMOKE DETECTORS -->
+<section id="detectors" class="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Monitored smoke detectors · now available</span>
+      <h2>When your smoke alarm goes off, <span style="color:var(--red)">we know.</span></h2>
+      <p class="lead">Most deadly house fires start at night or when nobody is home. A normal smoke alarm only beeps in the house. Ours also alerts the FireQuest control room.</p>
+    </div>
+    <div class="steps">
+      <div class="card step"><h3>We install</h3><p>FireQuest fits Wi-Fi smoke detectors in your home or business and links each one to your plan.</p></div>
+      <div class="card step"><h3>Smoke is detected</h3><p>The detector sounds its alarm and our control room receives a smoke alert with your address and the room.</p></div>
+      <div class="card step"><h3>We respond</h3><p>We phone you and your emergency contacts – and send a crew if there is no answer or there is a fire.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px;border-color:var(--gold);background:var(--gold-deep)">
+      <p style="color:var(--on-dark);margin:0"><b style="color:var(--gold-text)">Important:</b> FireQuest smoke detectors send alerts to our control room over your home&rsquo;s Wi-Fi. It is your responsibility to test your detectors monthly and make sure they stay connected. Without Wi-Fi, internet or power at the router, we cannot receive the alert &ndash; but the detector will still sound its alarm to warn the people in the house. <a href="smoke-detectors.html" style="color:var(--gold-text);font-weight:600">Read the conditions</a></p>
+    </div>
+    <div class="btn-row" style="margin-top:24px">
+      <a class="btn btn-gold" href="#contact" data-detectors>Order smoke detectors</a>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section id="area">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Where we operate</span>
+      <h2>Area of response</h2>
+    </div>
+    <div class="grid-2" style="gap:18px;align-items:stretch">
+      <div class="area primary">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Vaal Triangle</h3>
+        <p>FireQuest responds to <b>all types of emergencies</b> in and around the Vaal Triangle – Vanderbijlpark, Vereeniging, Sasolburg and surrounds – our primary area of rapid on-the-ground response.</p>
+      </div>
+      <div class="card area">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a7 7 0 0 1 14 0M8 12.5a4 4 0 0 1 8 0"/><circle cx="12" cy="13" r="1.5"/><path d="M2 12.5a10 10 0 0 1 20 0"/></svg></div>
+        <h3>Anywhere in South Africa</h3>
+        <p style="color:var(--text-2)">For an emergency outside the Vaal Triangle, our control room provides full case management and dispatches all relevant response units to your location.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">On the scene</span>
+      <h2>Ready when you need us</h2>
+      <p class="lead">Our rapid response vehicle and equipment are ready day and night – for fires, medical emergencies, vehicle accidents and water rescue.</p>
+    </div>
+    <div class="gallery">
+      <figure class="wide tall"><img src="photo-engine.jpg" alt="FireQuest Isuzu rapid response vehicle, Engine 04" loading="lazy"><figcaption>Engine 04 – our rapid response vehicle</figcaption></figure>
+      <figure class="tall"><img src="photo-sunset.jpg" alt="FireQuest response vehicle at sunset" loading="lazy"><figcaption>On standby across the Vaal</figcaption></figure>
+      <figure><img src="photo-equipment.jpg" alt="Firefighting, medical and water rescue equipment" loading="lazy"><figcaption>Fire, medical &amp; water rescue kit</figcaption></figure>
+      <figure><img src="photo-engine-kit.jpg" alt="Engine 04 with rescue equipment laid out on the ground" loading="lazy"><figcaption>Equipped for every call</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap grid-2">
+    <div class="about-img">
+      <img src="photo-engine-kit.jpg" alt="FireQuest Engine 04 with rescue equipment laid out next to it">
+    </div>
+    <div>
+      <span class="eyebrow">About us</span>
+      <h2>Trusted professionals, <span style="color:var(--red)">ready to respond</span></h2>
+      <p class="lead" style="margin-top:18px">FireQuest Search &amp; Rescue is a privately operated fire and rescue service delivering fire suppression, search and rescue and emergency services. Our trained crews work with modern equipment and follow strict protocols for the fastest, safest response possible.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Fully certified and trained firefighters</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Modern fire suppression and rescue equipment</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Rapid response protocols for all emergency types</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Ongoing training and scenario exercises</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Working together with local fire departments</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow" style="color:#fff;opacity:.85">Contact</span>
+      <h2>Need us right now?</h2>
+      <p class="lead">Our control room is standing by 24 hours a day, 365 days a year.</p>
+      <div class="contact-ways">
+        <a class="btn btn-white btn-pulse" href="tel:0844554357">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          084 455 4357
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/27844554357" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          WhatsApp us
+        </a>
+        <a class="btn btn-line" href="mailto:ryno@firequest.co.za">ryno@firequest.co.za</a>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3>Book a free safety chat</h3>
+      <p class="sub">For your household or business – a FireQuest team member will contact you. No obligation.</p>
+      <form id="form" novalidate>
+        <div class="two">
+          <div><label for="f-name">Name</label><input id="f-name" autocomplete="name" maxlength="80" required></div>
+          <div><label for="f-phone">Cellphone</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="082 123 4567"></div>
+        </div>
+        <div class="two">
+          <div><label for="f-email">Email (optional)</label><input id="f-email" type="email" autocomplete="email" maxlength="120"></div>
+          <div><label for="f-area">Suburb or area</label><input id="f-area" maxlength="80" placeholder="e.g. Vanderbijlpark SE3"></div>
+        </div>
+        <label for="f-interest">I'm interested in</label>
+        <select id="f-interest">
+          <option>Household</option>
+          <option>Business</option>
+          <option>Smoke detectors</option>
+          <option>Not sure yet</option>
+        </select>
+        <label for="f-msg">Message (optional)</label>
+        <textarea id="f-msg" maxlength="500"></textarea>
+        <div class="hp" aria-hidden="true"><input id="f-web" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" id="f-consent"><span>I agree that FireQuest may contact me about its services and keep my details for that purpose, as set out in the <a href="privacy.html">privacy policy</a>.</span></label>
+        <div class="form-error" id="formError" role="alert"></div>
+        <button class="btn btn-red" type="submit" id="send" style="width:100%">Send my details</button>
+      </form>
+      <div class="thanks" id="thanks"><b>Thank you!</b> A FireQuest team member will contact you soon. In an emergency, phone <b class="nw">084 455 4357</b>.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="det" id="det" aria-labelledby="detTitle">
+  <div class="det-in">
+    <button class="det-x" type="button" id="detClose" aria-label="Close">×</button>
+    <h3 id="detTitle">Smoke detectors</h3>
+    <p class="sub" id="detSub">Leave your details and our control room will contact you to arrange a quote and installation. No obligation.</p>
+    <form id="detForm" novalidate>
+      <div id="d-bizRow"><label for="d-biz">Business name</label><input id="d-biz" autocomplete="organization" maxlength="80"></div>
+      <div class="two">
+        <div><label for="d-name">Name</label><input id="d-name" autocomplete="name" maxlength="80" required></div>
+        <div><label for="d-phone">Cellphone</label><input id="d-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="082 123 4567"></div>
+      </div>
+      <label for="d-email">Email (optional)</label><input id="d-email" type="email" autocomplete="email" maxlength="120">
+      <label for="d-street">Street address</label><input id="d-street" autocomplete="street-address" maxlength="120" required placeholder="e.g. 12 Oak Street">
+      <div class="two">
+        <div><label for="d-area">Suburb or town</label><input id="d-area" maxlength="60" required placeholder="e.g. Vanderbijlpark SE3"></div>
+        <div><label for="d-count" id="d-countLabel">How many detectors?</label>
+          <select id="d-count"><option>Not sure yet</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+      </div>
+      <div id="d-typeRow"><label for="d-type">Property</label>
+      <select id="d-type"><option>Home</option><option>Business</option><option>Smallholding / farm</option></select></div>
+      <div id="d-staffRow"><label for="d-staff">How many employees?</label>
+      <select id="d-staff"><option>Up to 10</option><option>11 to 20</option><option>21 to 50</option><option>More than 50</option></select></div>
+      <label for="d-msg">Anything else? (optional)</label>
+      <textarea id="d-msg" maxlength="200"></textarea>
+      <div class="hp" aria-hidden="true"><input id="d-web" tabindex="-1" autocomplete="off"></div>
+      <label class="consent"><input type="checkbox" id="d-consent"><span>I agree that FireQuest may contact me about its services and keep my details for that purpose, as set out in the <a href="privacy.html">privacy policy</a>.</span></label>
+      <div class="form-error" id="detError" role="alert"></div>
+      <button class="btn btn-red" type="submit" id="detSend" style="width:100%">Send to FireQuest</button>
+    </form>
+    <div class="thanks" id="detThanks"><b>Thank you!</b> Our control room has your details and will contact you soon. In an emergency, phone <b class="nw">084 455 4357</b>.</div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="color:var(--on-dark)"><img src="logo.png" alt="" style="width:72px;height:72px"><span><b>FireQuest</b><small>Search &amp; Rescue</small></span></a>
+        <p style="margin-top:14px;max-width:340px">24/7 fire, medical and vehicle accident response in Vanderbijlpark and the Vaal Triangle.</p>
+        <p style="color:var(--on-dark)">Emergency: <b class="nw">084 455 4357</b></p>
+      </div>
+      <div>
+        <h4>FireQuest</h4>
+        <a href="#services">Services</a>
+        <a href="#app">Panic app</a>
+        <a href="#plans">Plans &amp; prices</a>
+        <a href="#detectors">Smoke detectors</a>
+        <a href="#about">About us</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="app.html">Download the app</a>
+        <a href="quiz.html?src=website">Emergency quiz</a>
+        <a href="fees.html">Fires and call-outs</a>
+        <a href="smoke-detectors.html">Smoke detector conditions</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="copy">&copy; <span id="year">2026</span> FireQuest Search and Rescue. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="btn btn-red call-bar btn-pulse" href="tel:0844554357">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+  Emergency – call 084 455 4357
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" id="lbClose" aria-label="Close">&times;</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<script>
+(function () {
+  var SUPABASE_URL = 'https://pwlgbvzslpidlidhjzeo.supabase.co';
+  var KEY = 'sb_publishable_eF7a_6tCE8UmLoPbPMi3RQ_T8zd8U4P'; // public key (same as in the app)
+  var $ = function (id) { return document.getElementById(id); };
+  $('year').textContent = new Date().getFullYear();
+
+  // mobile menu
+  var btn = $('menuBtn'), nav = $('mobileNav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+
+  // phones: the fixed call button appears once the first emergency button has scrolled away
+  var bar = document.querySelector('.call-bar'), heroBtns = document.querySelector('.hero .btn-row');
+  if (bar && heroBtns && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { bar.classList.toggle('show', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(heroBtns);
+  } else if (bar) { bar.classList.add('show'); }
+
+  // gallery: tap a photo to see it large
+  var lb = $('lightbox');
+  document.querySelectorAll('.gallery figure').forEach(function (f) {
+    f.addEventListener('click', function () {
+      var img = f.querySelector('img');
+      $('lbImg').src = img.src; $('lbImg').alt = img.alt;
+      $('lbCap').textContent = f.querySelector('figcaption').textContent;
+      lb.classList.add('open');
+    });
+  });
+  var closeLb = function () { lb.classList.remove('open'); };
+  $('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+  // "Register interest" / "Talk to us" preselect the form
+  document.querySelectorAll('[data-interest]').forEach(function (a) {
+    a.addEventListener('click', function () { $('f-interest').value = a.getAttribute('data-interest'); });
+  });
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('formError');
+    err.textContent = '';
+    if ($('f-web').value) return;
+    var name = $('f-name').value.trim(), phone = $('f-phone').value.trim();
+    if (name.length < 2) { err.textContent = 'Please type your name.'; return $('f-name').focus(); }
+    if (phone.replace(/\D/g, '').length < 9) { err.textContent = 'Please type a valid cellphone number.'; return $('f-phone').focus(); }
+    if (!$('f-consent').checked) { err.textContent = 'Please tick the box to agree that FireQuest may contact you.'; return; }
+    var send = $('send');
+    send.disabled = true; send.textContent = 'Sending…';
+    fetch(SUPABASE_URL + '/rest/v1/rpc/submit_lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({
+        p_name: name, p_phone: phone, p_email: $('f-email').value.trim(), p_area: $('f-area').value.trim(),
+        p_interest: $('f-interest').value, p_best_time: '', p_message: $('f-msg').value.trim(),
+        p_score: null, p_max: null, p_answers: [], p_source: 'website', p_consent: true
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) throw new Error((b && b.message) || 'Something went wrong. Please try again.'); });
+    }).then(function () {
+      $('form').style.display = 'none';
+      $('thanks').style.display = 'block';
+    }).catch(function (x) {
+      err.textContent = x.message || 'Could not send. Check your internet connection and try again.';
+      send.disabled = false; send.textContent = 'Send my details';
+    });
+  });
+
+  // Smoke detector request: pop-up form, sent to the control room (Quiz leads)
+  var det = $('det'), mode = 'det';
+  var setMode = function (m) {
+    mode = m;
+    var biz = m === 'biz';
+    $('detTitle').textContent = biz ? 'FireQuest for business' : 'Smoke detectors';
+    $('detSub').textContent = biz
+      ? 'Leave your details and our control room will contact you to set up your business plan and smoke detectors. No obligation.'
+      : 'Leave your details and our control room will contact you to arrange a quote and installation. No obligation.';
+    $('d-bizRow').style.display = biz ? '' : 'none';
+    $('d-staffRow').style.display = biz ? '' : 'none';
+    $('d-typeRow').style.display = biz ? 'none' : '';
+    $('d-countLabel').textContent = biz ? 'Smoke detectors (optional)' : 'How many detectors?';
+    $('detForm').style.display = '';
+    $('detThanks').style.display = 'none';
+    $('detError').textContent = '';
+  };
+  document.querySelectorAll('[data-detectors],[data-business],[data-business-quote]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!det.showModal) return; // very old browser: fall back to the contact form
+      e.preventDefault();
+      var quote = a.hasAttribute('data-business-quote');
+      setMode(quote || a.hasAttribute('data-business') ? 'biz' : 'det');
+      $('d-staff').value = quote ? '11 to 20' : 'Up to 10';
+      if (quote) {
+        $('detTitle').textContent = 'Business quotation';
+        $('detSub').textContent = 'More than 10 employees? Leave your details and FireQuest will send you a quotation. No obligation.';
+      }
+      det.showModal();
+      setTimeout(function () { $(mode === 'biz' ? 'd-biz' : 'd-name').focus(); }, 50);
+    });
+  });
+  $('detClose').addEventListener('click', function () { det.close(); });
+  det.addEventListener('click', function (e) { if (e.target === det) det.close(); });
+  $('detForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('detError');
+    err.textContent = '';
+    if ($('d-web').value) return;
+    var v = function (id) { return $(id).value.trim(); };
+    if (mode === 'biz' && v('d-biz').length < 2) { err.textContent = 'Please type the business name.'; return $('d-biz').focus(); }
+    if (v('d-name').length < 2) { err.textContent = 'Please type your name.'; return $('d-name').focus(); }
+    if (v('d-phone').replace(/\D/g, '').length < 9) { err.textContent = 'Please type a valid cellphone number.'; return $('d-phone').focus(); }
+    if (v('d-street').length < 4) { err.textContent = 'Please type your street address.'; return $('d-street').focus(); }
+    if (v('d-area').length < 2) { err.textContent = 'Please type your suburb or town.'; return $('d-area').focus(); }
+    if (!$('d-consent').checked) { err.textContent = 'Please tick the box to agree that FireQuest may contact you.'; return; }
+    var msg = mode === 'biz'
+      ? ($('d-staff').value === 'Up to 10' ? 'BUSINESS PLAN REQUEST' : 'BUSINESS QUOTE REQUEST (more than 10 employees)') + '\nBusiness: ' + v('d-biz') + '\nAddress: ' + v('d-street') + ', ' + v('d-area') +
+        '\nEmployees: ' + $('d-staff').value + '\nSmoke detectors: ' + $('d-count').value + (v('d-msg') ? '\n' + v('d-msg') : '')
+      : 'SMOKE DETECTOR REQUEST\nAddress: ' + v('d-street') + ', ' + v('d-area') +
+        '\nProperty: ' + $('d-type').value + '\nDetectors: ' + $('d-count').value + (v('d-msg') ? '\n' + v('d-msg') : '');
+    var send = $('detSend');
+    send.disabled = true; send.textContent = 'Sending…';
+    fetch(SUPABASE_URL + '/rest/v1/rpc/submit_lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({
+        p_name: v('d-name'), p_phone: v('d-phone'), p_email: v('d-email'), p_area: v('d-area'),
+        p_interest: mode === 'biz' ? 'Business' : 'Smoke detectors', p_best_time: '', p_message: msg,
+        p_score: null, p_max: null, p_answers: [], p_source: 'website', p_consent: true
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) throw new Error((b && b.message) || 'Something went wrong. Please try again.'); });
+    }).then(function () {
+      $('detForm').style.display = 'none';
+      $('detThanks').style.display = 'block';
+    }).catch(function (x) {
+      err.textContent = x.message || 'Could not send. Check your internet connection and try again.';
+      send.disabled = false; send.textContent = 'Send to FireQuest';
+    });
+  });
+})();
+</script>
+</body>
+</html>
